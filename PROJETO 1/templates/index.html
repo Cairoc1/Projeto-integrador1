@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row text-center mb-4">
+    <div class="col-md-4">
+        <div class="card bg-light p-3">
+            <h5>Total Receitas</h5>
+            <p class="text-success h4">R$ {{ total_receitas }}</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-light p-3">
+            <h5>Total Despesas</h5>
+            <p class="text-danger h4">R$ {{ total_despesas }}</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-primary text-white p-3">
+            <h5>Saldo Atual</h5>
+            <p class="h4">R$ {{ saldo }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Transações</h3>
+    <a href="{{ url_for('criar') }}" class="btn btn-success">+ Adicionar</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Data</th>
+            <th>Descrição</th>
+            <th>Categoria</th>
+            <th>Valor</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for transacao in transacoes %}
+        <tr>
+            <td>{{ transacao.data.strftime('%d/%m/%Y') }}</td>
+            <td>{{ transacao.descricao }}</td>
+            <td>{{ transacao.categoria }}</td>
+            <td class="{{ 'text-success' if transacao.tipo == 'receita' else 'text-danger' }}">
+                R$ {{ transacao.valor }}
+            </td>
+            <td>
+                <a href="{{ url_for('editar', id=transacao.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                <a href="{{ url_for('excluir', id=transacao.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Excluir?')">Excluir</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5" class="text-center">Nenhuma transação encontrada.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
